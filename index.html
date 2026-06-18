@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Notifications - Stage 2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER with STATISTICS (NEW in Stage 2) -->
+        <header>
+            <h1>🔔 Campus Notifications</h1>
+            <p class="subtitle">Priority Inbox - Stage 2</p>
+            
+            <!-- NEW: Statistics -->
+            <div class="stats">
+                <span id="total-count">Total: 0</span>
+                <span id="new-count">New: 0</span>
+                <span id="viewed-count">Viewed: 0</span>
+            </div>
+        </header>
+
+        <!-- FILTERS (Same as Stage 1, but added "New Only" filter) -->
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterNotifications('all')">
+                📋 All
+            </button>
+            <button class="filter-btn" onclick="filterNotifications('Placement')">
+                🎯 Placements
+            </button>
+            <button class="filter-btn" onclick="filterNotifications('Result')">
+                📊 Results
+            </button>
+            <button class="filter-btn" onclick="filterNotifications('Event')">
+                📅 Events
+            </button>
+            <!-- NEW: Filter for new notifications only -->
+            <button class="filter-btn" onclick="filterNotifications('new')">
+                ✨ New Only
+            </button>
+        </div>
+
+        <!-- NEW: ACTION BUTTONS -->
+        <div class="actions">
+            <button class="action-btn" onclick="markAllAsViewed()">
+                ✓ Mark All as Viewed
+            </button>
+            <button class="action-btn" onclick="refreshNotifications()">
+                🔄 Refresh
+            </button>
+            <button class="action-btn" onclick="clearViewedHistory()">
+                🗑️ Clear History
+            </button>
+        </div>
+
+        <!-- PRIORITY SECTION (Same as Stage 1) -->
+        <div class="priority-section">
+            <h2>⭐ Priority Notifications</h2>
+            <div id="priority-notifications" class="notifications-list">
+                <div class="loading">Loading...</div>
+            </div>
+        </div>
+
+        <!-- ALL NOTIFICATIONS SECTION (Same as Stage 1) -->
+        <div class="all-section">
+            <h2>📬 All Notifications</h2>
+            <div id="all-notifications" class="notifications-list">
+                <div class="loading">Loading...</div>
+            </div>
+        </div>
+
+        <!-- NEW: LOGGER SECTION (Shows activity log) -->
+        <div class="logger-section">
+            <h3>📝 Activity Log</h3>
+            <div id="logger" class="logger-container"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
